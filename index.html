@@ -6,15 +6,10 @@
   <title>भक्ती पार्क — स्वामी समर्थ डेव्हलपर्स | प्लॉट उपलब्धता व चौकशी</title>
   <meta name="description" content="शिक्रापूर-जेजुरी-बेल्हे हायवे लगत भक्ती पार्क (गट क्र. ३८०, जातेगाव बुद्रुक, ता. शिरूर, जि. पुणे) — २३ प्लॉट्सची थेट उपलब्धता व माहिती." />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -23,24 +18,14 @@
         extend: {
           fontFamily: {
             sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            display: ['"Tiro Devanagari Marathi"', '"Noto Sans Devanagari"', 'serif'],
           },
           colors: {
             cream: '#F7F4ED',
             subtle: '#EFEAE0',
-            brand: {
-              DEFAULT: '#114B2C',
-              dark: '#0A331D',
-              light: '#E6F2EB',
-            },
-            gold: {
-              DEFAULT: '#A16207',
-              soft: '#FEF6E0',
-              border: '#E5C97B',
-            },
-            ink: {
-              main: '#1C2520',
-              muted: '#526058',
-            }
+            brand: { DEFAULT: '#114B2C', dark: '#0A331D', light: '#E6F2EB' },
+            gold: { DEFAULT: '#A16207', soft: '#FEF6E0', border: '#E5C97B' },
+            ink: { main: '#1C2520', muted: '#526058' }
           }
         }
       }
@@ -48,104 +33,81 @@
   </script>
 
   <style>
-    body {
-      background-color: #F7F4ED;
-      color: #1C2520;
-      -webkit-tap-highlight-color: transparent;
+    body { background-color: #F7F4ED; color: #1C2520; -webkit-tap-highlight-color: transparent; }
+    .hero-title {
+      background: linear-gradient(90deg, #FFF7D6 0%, #FDE68A 45%, #FFFFFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
     }
-    .plot-card {
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .plot-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(17, 75, 44, 0.12);
-    }
-    .modal-backdrop {
-      background-color: rgba(10, 51, 29, 0.55);
-      backdrop-filter: blur(4px);
-    }
+    .plot-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .plot-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(17, 75, 44, 0.14); }
+    .modal-backdrop { background-color: rgba(10, 51, 29, 0.58); backdrop-filter: blur(4px); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification Box (No alert/confirm) -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <!-- Public Header (NO Admin Login button) -->
-  <header class="bg-brand text-white sticky top-0 z-40 shadow-md border-b border-brand-dark">
+  <header class="bg-gradient-to-r from-brand-dark via-brand to-[#18633B] text-white sticky top-0 z-40 shadow-lg border-b border-gold-border/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-white/10 border border-gold-border/40 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-landmark text-gold-soft text-xl"></i>
+        <div class="w-12 h-12 rounded-2xl bg-gold/25 border border-gold-border flex items-center justify-center shrink-0 shadow-inner">
+          <i class="fa-solid fa-gopuram text-gold-soft text-2xl"></i>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight flex items-center gap-2">
-            भक्ती पार्क
-            <span class="hidden sm:inline-block text-xs font-medium bg-gold/90 text-white px-2 py-0.5 rounded-full">स्वामी समर्थ डेव्हलपर्स</span>
-          </h1>
-          <p class="text-xs sm:text-sm text-brand-light/90 flex items-center gap-1.5 mt-0.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display text-2xl sm:text-3xl tracking-wide leading-none hero-title">भक्ती पार्क</h1>
+            <span class="text-[11px] sm:text-xs font-bold bg-gold text-white px-2.5 py-0.5 rounded-full shadow">स्वामी समर्थ डेव्हलपर्स</span>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-light/95 flex items-center gap-1.5 mt-1">
             <i class="fa-solid fa-location-dot text-gold-soft text-[11px]"></i>
             गट क्र. ३८०, जातेगाव बुद्रुक, ता. शिरूर, जि. पुणे (शिक्रापूर-जेजुरी-बेल्हे हायवे लगत)
           </p>
         </div>
       </div>
 
-      <button onclick="openGeneralInquiry()" class="px-3.5 py-2 rounded-lg bg-gold hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm shadow transition shrink-0 flex items-center gap-1.5">
+      <button onclick="openGeneralInquiry()" class="px-3.5 py-2.5 rounded-xl bg-gold hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow transition shrink-0 flex items-center gap-1.5">
         <i class="fa-brands fa-whatsapp text-base"></i>
         <span>चौकशी करा</span>
       </button>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-
-    <!-- KPI Cards -->
     <section aria-label="प्लॉट स्थिती सारांश">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E0D9CA] shadow-sm flex items-center justify-between">
           <div>
             <p class="text-xs sm:text-sm font-medium text-ink-muted">एकूण प्लॉट्स</p>
-            <p id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-brand mt-1">२३</p>
+            <p id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-brand mt-1">23</p>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-brand-light text-brand flex items-center justify-center text-lg">
-            <i class="fa-solid fa-layer-group"></i>
-          </div>
+          <div class="w-11 h-11 rounded-xl bg-brand-light text-brand flex items-center justify-center text-lg"><i class="fa-solid fa-layer-group"></i></div>
         </div>
-
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E0D9CA] shadow-sm flex items-center justify-between">
           <div>
             <p class="text-xs sm:text-sm font-medium text-ink-muted">उपलब्ध</p>
             <p id="kpi-available" class="text-2xl sm:text-3xl font-extrabold text-[#15803D] mt-1">0</p>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center text-lg">
-            <i class="fa-solid fa-circle-check"></i>
-          </div>
+          <div class="w-11 h-11 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center text-lg"><i class="fa-solid fa-circle-check"></i></div>
         </div>
-
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E0D9CA] shadow-sm flex items-center justify-between">
           <div>
             <p class="text-xs sm:text-sm font-medium text-ink-muted">चर्चा सुरू</p>
             <p id="kpi-hold" class="text-2xl sm:text-3xl font-extrabold text-[#B45309] mt-1">0</p>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center text-lg">
-            <i class="fa-solid fa-clock"></i>
-          </div>
+          <div class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center text-lg"><i class="fa-solid fa-clock"></i></div>
         </div>
-
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E0D9CA] shadow-sm flex items-center justify-between">
           <div>
             <p class="text-xs sm:text-sm font-medium text-ink-muted">विकले गेले</p>
             <p id="kpi-sold" class="text-2xl sm:text-3xl font-extrabold text-[#B91C1C] mt-1">0</p>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center text-lg">
-            <i class="fa-solid fa-house-lock"></i>
-          </div>
+          <div class="w-11 h-11 rounded-xl bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center text-lg"><i class="fa-solid fa-house-lock"></i></div>
         </div>
       </div>
     </section>
 
-    <!-- 23-Plot Interactive Layout -->
     <section class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E0D9CA] shadow-sm space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-subtle pb-4">
         <div>
@@ -153,7 +115,7 @@
             <i class="fa-solid fa-map text-brand"></i>
             २३ प्लॉट्सचा लेआउट नकाशा व उपलब्धता
           </h2>
-          <p class="text-xs sm:text-sm text-ink-muted mt-0.5">अधिक माहिती किंवा चौकशीसाठी कोणत्याही प्लॉटवर क्लिक करा.</p>
+          <p class="text-xs sm:text-sm text-ink-muted mt-0.5">प्लॉटवर क्लिक करून थेट WhatsApp वर प्लॉट नंबर, नाव व मोबाईल नंबरसह संदेश पाठवा.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button data-filter="all" class="filter-btn ring-2 ring-offset-1 ring-brand px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-brand text-white transition">सर्व (23)</button>
@@ -164,80 +126,18 @@
       </div>
 
       <div class="bg-subtle/80 border border-dashed border-brand/30 rounded-xl py-2 px-4 text-center text-xs sm:text-sm font-semibold text-brand flex items-center justify-center gap-2">
-        <i class="fa-solid fa-road"></i>
-        शिक्रापूर — जेजुरी — बेल्हे हायवे लगत (मुख्य प्रवेशद्वार)
-        <i class="fa-solid fa-road"></i>
+        <i class="fa-solid fa-road"></i> शिक्रापूर — जेजुरी — बेल्हे हायवे लगत (मुख्य प्रवेशद्वार) <i class="fa-solid fa-road"></i>
       </div>
 
       <div id="plots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 pt-1"></div>
     </section>
-
-    <!-- Brochure / Features Summary -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-[#E0D9CA] shadow-sm space-y-4">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-ink-main flex items-center gap-2">
-            <i class="fa-solid fa-book-open text-gold"></i>
-            प्रकल्पाची माहिती व ब्रोशर सारांश
-          </h2>
-          <span class="text-xs font-semibold bg-gold-soft text-gold border border-gold-border px-2.5 py-1 rounded-full">
-            गट क्र. ३८०, जातेगाव बुद्रुक
-          </span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 border border-subtle">
-            <i class="fa-solid fa-road-circle-check text-brand mt-0.5 text-base"></i>
-            <div>
-              <p class="font-bold text-ink-main">हायवे टच लोकेशन</p>
-              <p class="text-ink-muted text-xs mt-0.5">शिक्रापूर-जेजुरी-बेल्हे हायवे लगत सोपी दळणवळण व्यवस्था.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 border border-subtle">
-            <i class="fa-solid fa-bolt text-brand mt-0.5 text-base"></i>
-            <div>
-              <p class="font-bold text-ink-main">पाणी व विजेची सुविधा</p>
-              <p class="text-ink-muted text-xs mt-0.5">अंतर्गत रस्ते, पाणी आणि वीज जोडणीची सोय.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 border border-subtle">
-            <i class="fa-solid fa-tree text-brand mt-0.5 text-base"></i>
-            <div>
-              <p class="font-bold text-ink-main">शांत व निसर्गरम्य परिसर</p>
-              <p class="text-ink-muted text-xs mt-0.5">घर बांधणी व गुंतवणुकीसाठी उत्तम परिसर.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 border border-subtle">
-            <i class="fa-solid fa-file-signature text-brand mt-0.5 text-base"></i>
-            <div>
-              <p class="font-bold text-ink-main">स्पष्ट कागदपत्रे</p>
-              <p class="text-ink-muted text-xs mt-0.5">पारदर्शक व्यवहार व तत्काळ खरेदीखताची सोय.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-brand text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
-        <div class="space-y-2">
-          <p class="text-gold-soft text-xs font-semibold uppercase tracking-wider">साइट व्हिजिट व बुकिंग</p>
-          <h3 class="text-xl font-extrabold leading-snug">स्वप्नातील प्लॉट आजच पहा!</h3>
-          <p class="text-sm text-brand-light/90">कोणत्याही उपलब्ध प्लॉटवर क्लिक करून चौकशी फॉर्म भरा किंवा WhatsApp वर संदेश पाठवा.</p>
-        </div>
-        <button onclick="openGeneralInquiry()" class="w-full py-3 px-4 rounded-xl bg-gold hover:bg-amber-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
-          <i class="fa-brands fa-whatsapp text-lg"></i>
-          साइट व्हिजिट बुक करा
-        </button>
-      </div>
-    </section>
   </main>
 
-  <!-- Footer -->
   <footer class="bg-brand-dark text-brand-light/80 py-5 mt-8 text-center text-xs sm:text-sm px-4">
-    <p class="font-semibold text-white">भक्ती पार्क — स्वामी समर्थ डेव्हलपर्स</p>
-    <p class="mt-1">गट क्र. ३८०, जातेगाव बुद्रुक, ता. शिरूर, जि. पुणे | शिक्रापूर-जेजुरी-बेल्हे हायवे लगत</p>
-    <p class="text-[11px] text-brand-light/60 mt-2">© 2026 सर्व हक्क राखीव.</p>
+    <p class="font-display text-lg text-gold-soft">भक्ती पार्क — स्वामी समर्थ डेव्हलपर्स</p>
+    <p class="mt-1">गट क्र. ३८०, जातेगाव बुद्रुक, ता. शिरूर, जि. पुणे | संपर्क: 9860610962</p>
   </footer>
 
-  <!-- Inquiry Modal -->
   <div id="plot-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-[#E0D9CA] overflow-hidden">
       <div class="bg-brand text-white px-5 py-4 flex items-center justify-between">
@@ -270,11 +170,11 @@
           <input type="hidden" id="inq-plot-no" />
           <div>
             <label class="block text-xs font-semibold text-ink-muted mb-1">तुमचे पूर्ण नाव *</label>
-            <input type="text" id="inq-name" required placeholder="उदा. राजेश पाटील" class="w-full px-3 py-2 rounded-lg border border-[#E0D9CA] text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+            <input type="text" id="inq-name" required placeholder="उदा. शंकर जगताप" class="w-full px-3 py-2 rounded-lg border border-[#E0D9CA] text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-ink-muted mb-1">मोबाईल नंबर *</label>
-            <input type="tel" id="inq-phone" required pattern="[0-9]{10}" placeholder="10 अंकी मोबाईल नंबर" class="w-full px-3 py-2 rounded-lg border border-[#E0D9CA] text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+            <input type="tel" id="inq-phone" required placeholder="10 अंकी मोबाईल नंबर" class="w-full px-3 py-2 rounded-lg border border-[#E0D9CA] text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-ink-muted mb-1">संदेश (ऐच्छिक)</label>
@@ -285,7 +185,7 @@
               <i class="fa-solid fa-paper-plane"></i> चौकशी नोंदवा
             </button>
             <button type="button" id="whatsapp-btn" class="w-full py-2.5 rounded-xl bg-[#15803D] hover:bg-green-800 text-white font-bold text-sm shadow transition flex items-center justify-center gap-1.5">
-              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp (9860610962)
             </button>
           </div>
         </form>
@@ -300,17 +200,14 @@
   </div>
 
   <script>
-    // Optional: Add official office WhatsApp number (digits only, e.g., '9198XXXXXXXX')
-    const OFFICE_WHATSAPP_NUMBER = '';
-
+    const OFFICE_WHATSAPP_NUMBER = '919860610962';
     const STORAGE_PLOTS_KEY = 'bhakti_park_public_plots_v1';
     const STORAGE_INQUIRIES_KEY = 'bhakti_park_inquiries_v1';
+    const DATA_JSON_URL = './plots-data.json';
 
     const defaultPlots = Array.from({ length: 23 }, (_, i) => {
       const no = i + 1;
-      let status = 'Available';
-      let size = '1000 sqft';
-      let price = '15,00,000';
+      let status = 'Available', size = '1000 sqft', price = '15,00,000';
       if ([1, 2, 4, 5, 13, 14, 16, 18, 19].includes(no)) status = 'Sold';
       if ([3, 9].includes(no)) status = 'Discussion Ongoing';
       if (no === 2) size = '1200 sqft';
@@ -319,26 +216,32 @@
       return { id: String(no), plotNo: no, size, price, status };
     });
 
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function normalizePhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      return digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+    }
+
     function loadPublicPlots() {
       try {
         const raw = localStorage.getItem(STORAGE_PLOTS_KEY);
-        if (!raw) return [...defaultPlots];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultPlots];
-      } catch (e) {
-        return [...defaultPlots];
-      }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return [...defaultPlots];
     }
 
     let plots = loadPublicPlots();
     let currentFilter = 'all';
 
     function getStatusStyle(status) {
-      if (status === 'Available') {
-        return { bg: 'bg-[#DCFCE7]', text: 'text-[#15803D]', border: 'border-[#15803D]/30', label: 'उपलब्ध', icon: 'fa-circle-check' };
-      } else if (status === 'Discussion Ongoing') {
-        return { bg: 'bg-[#FEF3C7]', text: 'text-[#B45309]', border: 'border-[#B45309]/30', label: 'चर्चा सुरू', icon: 'fa-clock' };
-      }
+      if (status === 'Available') return { bg: 'bg-[#DCFCE7]', text: 'text-[#15803D]', border: 'border-[#15803D]/30', label: 'उपलब्ध', icon: 'fa-circle-check' };
+      if (status === 'Discussion Ongoing') return { bg: 'bg-[#FEF3C7]', text: 'text-[#B45309]', border: 'border-[#B45309]/30', label: 'चर्चा सुरू', icon: 'fa-clock' };
       return { bg: 'bg-[#FEE2E2]', text: 'text-[#B91C1C]', border: 'border-[#B91C1C]/30', label: 'विकले गेले', icon: 'fa-house-lock' };
     }
 
@@ -352,29 +255,24 @@
     function renderGrid() {
       const grid = document.getElementById('plots-grid');
       const filtered = currentFilter === 'all' ? plots : plots.filter(p => p.status === currentFilter);
-
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full text-center py-8 text-ink-muted text-sm">या श्रेणीमध्ये सध्या कोणतेही प्लॉट्स नाहीत.</div>`;
         return;
       }
-
       grid.innerHTML = filtered.map(plot => {
         const st = getStatusStyle(plot.status);
         return `
-          <button onclick="openPlotModal('${plot.id}')" class="plot-card text-left w-full rounded-xl p-3 border-2 ${st.border} ${st.bg} flex flex-col justify-between gap-2 cursor-pointer">
+          <button onclick="openPlotModal('${escapeHtml(plot.id)}')" class="plot-card text-left w-full rounded-xl p-3 border-2 ${st.border} ${st.bg} flex flex-col justify-between gap-2 cursor-pointer">
             <div class="flex items-center justify-between w-full">
-              <span class="text-sm sm:text-base font-extrabold text-ink-main">प्लॉट ${plot.plotNo}</span>
+              <span class="text-sm sm:text-base font-extrabold text-ink-main">प्लॉट ${escapeHtml(plot.plotNo)}</span>
               <i class="fa-solid ${st.icon} ${st.text} text-sm"></i>
             </div>
             <div class="space-y-0.5 w-full">
-              <p class="text-[11px] sm:text-xs font-medium text-ink-muted">${plot.size}</p>
-              <p class="text-xs sm:text-sm font-bold text-ink-main">₹${plot.price}</p>
+              <p class="text-[11px] sm:text-xs font-medium text-ink-muted">${escapeHtml(plot.size)}</p>
+              <p class="text-xs sm:text-sm font-bold text-ink-main">₹${escapeHtml(plot.price)}</p>
             </div>
-            <span class="inline-flex items-center justify-center w-full py-1 px-2 rounded-lg bg-white/80 text-[11px] font-bold ${st.text}">
-              ${st.label}
-            </span>
-          </button>
-        `;
+            <span class="inline-flex items-center justify-center w-full py-1 px-2 rounded-lg bg-white/80 text-[11px] font-bold ${st.text}">${st.label}</span>
+          </button>`;
       }).join('');
     }
 
@@ -389,14 +287,9 @@
       stEl.textContent = st.label;
       stEl.className = `inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mt-0.5 ${st.bg} ${st.text}`;
       document.getElementById('inq-plot-no').value = plot.plotNo;
-
-      if (plot.status === 'Sold') {
-        document.getElementById('inquiry-form').classList.add('hidden');
-        document.getElementById('sold-notice').classList.remove('hidden');
-      } else {
-        document.getElementById('inquiry-form').classList.remove('hidden');
-        document.getElementById('sold-notice').classList.add('hidden');
-      }
+      const isSold = plot.status === 'Sold';
+      document.getElementById('inquiry-form').classList.toggle('hidden', isSold);
+      document.getElementById('sold-notice').classList.toggle('hidden', !isSold);
       openModal('plot-modal');
     }
 
@@ -413,23 +306,14 @@
       openModal('plot-modal');
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+    function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
 
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const div = document.createElement('div');
       div.className = `${type === 'error' ? 'bg-red-700' : 'bg-brand'} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 pointer-events-auto`;
-      div.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${msg}</span>`;
+      div.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${escapeHtml(msg)}</span>`;
       container.appendChild(div);
       setTimeout(() => div.remove(), 3500);
     }
@@ -443,25 +327,21 @@
       });
     });
 
+    function saveInquiryRecord(plotNo, name, phone, message) {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_INQUIRIES_KEY) || '[]');
+      existing.unshift({ id: String(Date.now()), plotNo, name, phone, message, contacted: false, createdAt: Date.now() });
+      localStorage.setItem(STORAGE_INQUIRIES_KEY, JSON.stringify(existing));
+    }
+
     document.getElementById('inquiry-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const plotNo = document.getElementById('inq-plot-no').value;
       const name = document.getElementById('inq-name').value.trim();
-      const phone = document.getElementById('inq-phone').value.trim();
+      const phone = normalizePhone(document.getElementById('inq-phone').value);
       const message = document.getElementById('inq-message').value.trim();
-
+      if (phone.length < 10) return showToast('कृपया वैध १० अंकी मोबाईल नंबर टाका.', 'error');
       try {
-        const existing = JSON.parse(localStorage.getItem(STORAGE_INQUIRIES_KEY) || '[]');
-        existing.unshift({
-          id: String(Date.now()),
-          plotNo,
-          name,
-          phone,
-          message,
-          contacted: false,
-          createdAt: Date.now()
-        });
-        localStorage.setItem(STORAGE_INQUIRIES_KEY, JSON.stringify(existing));
+        saveInquiryRecord(plotNo, name, phone, message);
         e.target.reset();
         closeModal('plot-modal');
         showToast('तुमची चौकशी नोंदवली आहे! लवकरच संपर्क केला जाईल.');
@@ -473,15 +353,38 @@
     document.getElementById('whatsapp-btn').addEventListener('click', () => {
       const plotNo = document.getElementById('inq-plot-no').value;
       const name = document.getElementById('inq-name').value.trim();
+      const phone = normalizePhone(document.getElementById('inq-phone').value);
       const msg = document.getElementById('inq-message').value.trim();
+      if (!name || phone.length < 10) {
+        return showToast('WhatsApp वर पाठवण्यापूर्वी नाव आणि १० अंकी मोबाईल नंबर भरा.', 'error');
+      }
+      saveInquiryRecord(plotNo, name, phone, msg);
       const text = encodeURIComponent(
-        `नमस्कार स्वामी समर्थ डेव्हलपर्स, भक्ती पार्क${plotNo ? ` (प्लॉट क्र. ${plotNo})` : ''} बद्दल माहिती हवी आहे.${name ? ` नाव: ${name}.` : ''}${msg ? ` ${msg}` : ''}`
+        `नमस्कार स्वामी समर्थ डेव्हलपर्स, भक्ती पार्क${plotNo ? ` (प्लॉट क्र. ${plotNo})` : ''} बद्दल माहिती हवी आहे.\nनाव: ${name}\nमोबाईल: ${phone}${msg ? `\nसंदेश: ${msg}` : ''}`
       );
-      const url = OFFICE_WHATSAPP_NUMBER
-        ? `https://wa.me/${OFFICE_WHATSAPP_NUMBER}?text=${text}`
-        : `https://wa.me/?text=${text}`;
+      const url = `https://wa.me/${OFFICE_WHATSAPP_NUMBER}?text=${text}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_PLOTS_KEY) {
+        plots = loadPublicPlots();
+        updateKPIs();
+        renderGrid();
+      }
+    });
+
+    fetch(DATA_JSON_URL, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (Array.isArray(data?.plots) && data.plots.length) {
+          plots = data.plots;
+          localStorage.setItem(STORAGE_PLOTS_KEY, JSON.stringify(plots));
+          updateKPIs();
+          renderGrid();
+        }
+      })
+      .catch(() => {});
 
     updateKPIs();
     renderGrid();
